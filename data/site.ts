@@ -18,8 +18,12 @@ export const site = {
       "Hola Laura, estuve viendo tu página y me gustaría hacerte una consulta.",
   },
   email: "contacto@laurabienestarintegral.com",
-  // Mostrar u ocultar testimonios hasta tener contenido real confirmado
+  // Reseñas originales de Google mediante Elfsight
   showTestimonials: false,
+  googleReviews: {
+    widgetId: "553e7186-08e2-4bc8-b601-7aa958027a44",
+    url: "https://share.google/QTH7u5q5to13nrAaG",
+  },
 } as const;
 
 /**

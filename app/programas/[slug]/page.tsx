@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel } from "@/components/ui/section-heading";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { SoltarLaCarga } from "@/components/programas/soltar-la-carga";
 import { RecuperarLaCalma } from "@/components/programas/recuperar-la-calma";
 
 interface ProgramPageProps {
@@ -28,6 +29,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const program = getProgram(slug);
   if (!program) return {};
+  if (slug === "7-dias-para-soltar-la-carga") {
+    return {
+      title: program.title,
+      description: program.description,
+      openGraph: {
+        title: program.title,
+        description: program.description,
+        siteName: "Laura Sáez | Terapias Integrativas",
+        locale: "es_AR",
+        type: "website",
+      },
+    };
+  }
   if (slug === LANDING_SLUG) {
     return {
       title: program.title,
@@ -62,6 +76,8 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
   if (slug === LANDING_SLUG) {
     return <RecuperarLaCalma />;
   }
+
+  if (slug === "7-dias-para-soltar-la-carga") return <SoltarLaCarga />;
 
   const cta = programCta(program);
   const purchaseNote = cta.href

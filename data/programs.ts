@@ -29,6 +29,9 @@ export interface ProgramCta {
 export const hotmartCheckoutUrl =
   "https://pay.hotmart.com/B104618363P?bid=1791381224220";
 
+export const soltarLaCargaCheckoutUrl =
+  "https://pay.hotmart.com/I106553500H?off=7w83wah2";
+
 /** El orden del array es el orden de aparición en la Home y en el footer. */
 export const programs: Program[] = [
   {
@@ -42,12 +45,12 @@ export const programs: Program[] = [
     featured: true,
   },
   {
-    title: "7 Días Para Soltar la Carga",
+    title: "7 días para soltar la carga",
     slug: "7-dias-para-soltar-la-carga",
     kind: "Programa corto · 7 días",
     description:
       "Un recorrido breve con herramientas para acompañar emociones, tensión, ansiedad e insomnio desde una mirada cuerpo-emoción.",
-    status: "proximamente",
+    status: "disponible",
     cta: "Quiero empezar",
   },
   {

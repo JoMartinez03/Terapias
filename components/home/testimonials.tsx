@@ -1,10 +1,8 @@
+import Script from "next/script";
+import { site } from "@/data/site";
+import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel, SectionTitle } from "@/components/ui/section-heading";
-
-// Placeholders: NO hay testimonios reales confirmados todavía.
-// NO deben inventarse nombres ni resultados. Solo se mostrará la sección
-// cuando "showTestimonials" sea true en data/site.ts.
-const pending = 3;
 
 export function Testimonials() {
   return (
@@ -16,28 +14,28 @@ export function Testimonials() {
             <SectionTitle className="mt-6 text-ink">
               Lo que dicen quienes ya transitaron este camino
             </SectionTitle>
+            <p className="mt-5 leading-relaxed text-taupe">
+              Experiencias compartidas en Google sobre la atención de Laura.
+            </p>
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {Array.from({ length: pending }).map((_, i) => (
-            <Reveal key={i} delay={i * 70} className="h-full">
-              <article className="flex h-full flex-col items-center gap-5 rounded-2xl border border-dashed border-rose/30 bg-surface p-7 text-center">
-                <span
-                  aria-hidden="true"
-                  className="font-serif text-6xl leading-none text-rose/50"
-                >
-                  &ldquo;
-                </span>
-                <p className="flex-1 italic leading-relaxed text-taupe">
-                  Testimonio pendiente de confirmación con el equipo de Laura.
-                </p>
-                <p className="text-xs uppercase tracking-[0.25em] text-taupe">
-                  Próximamente
-                </p>
-              </article>
-            </Reveal>
-          ))}
+        <Script
+          id="elfsight-platform"
+          src="https://elfsightcdn.com/platform.js"
+          strategy="afterInteractive"
+        />
+        <div className="mt-10 min-w-0 md:mt-14">
+          <div
+            className={`elfsight-app-${site.googleReviews.widgetId}`}
+            data-elfsight-app-lazy=""
+          />
+        </div>
+
+        <div className="mt-8 text-center">
+          <Button href={site.googleReviews.url} variant="outline" external>
+            Ver todas las reseñas en Google
+          </Button>
         </div>
       </div>
     </section>
