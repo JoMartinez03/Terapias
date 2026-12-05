@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProgramCard } from "@/components/programas/program-card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel, SectionTitle } from "@/components/ui/section-heading";
@@ -40,8 +41,17 @@ export default function ProgramasPage() {
 
         <ul className="mt-14 space-y-4">
           {programs.map((program, i) => {
+            if (isProgramAvailable(program)) {
+              return (
+                <li key={program.slug}>
+                  <Reveal delay={i * 70}>
+                    <ProgramCard program={program} />
+                  </Reveal>
+                </li>
+              );
+            }
+
             const cta = programCta(program);
-            const forthcoming = !isProgramAvailable(program);
             return (
               <li key={program.slug}>
                 <Reveal delay={i * 70}>
@@ -51,11 +61,9 @@ export default function ProgramasPage() {
                         <p className="text-xs font-medium uppercase tracking-[0.25em] text-rose-deep">
                           {program.kind}
                         </p>
-                        {forthcoming && (
-                          <p className="rounded-full border border-rose/50 bg-background px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-taupe">
-                            Próximamente
-                          </p>
-                        )}
+                        <p className="rounded-full border border-rose/50 bg-background px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-taupe">
+                          Próximamente
+                        </p>
                       </div>
                       <p className="mt-1 font-serif text-2xl text-ink">
                         {program.title}
@@ -67,7 +75,7 @@ export default function ProgramasPage() {
                     <div className="shrink-0 sm:ml-6">
                       <Button
                         href={cta.href ?? "#"}
-                        variant={program.featured ? "primary" : "outline"}
+                        variant="outline"
                         external={cta.external}
                         pendingTitle={cta.pending}
                         disabled={!cta.href}
